@@ -817,6 +817,27 @@ function App() {
           </div>
         </div>
       </section>
+
+      {menuOpen && (
+        <div className="mobile-nav-panel">
+          {navItems.map((item) => (
+            <a
+              href={`#${item.toLowerCase()}`}
+              key={item}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item}
+            </a>
+          ))}
+          <a
+            className="mobile-talk"
+            href="#contact"
+            onClick={() => setMenuOpen(false)}
+          >
+            Let’s talk
+          </a>
+        </div>
+      )}
     </>
   );
 }
